@@ -1,0 +1,43 @@
+/* ========== COLOR (CSS 변수) ========== */
+/* 라이트모드 기본 색상 */
+:root {
+  --color-primary: #e8fc38;
+  --color-black: #151515;
+  --color-warning: #f7d63c;
+  --color-error: #d32f2f;
+
+  --color-bg: #ffffff;
+  --color-surface: #f4e8dc;
+  --color-text: #151515;
+  --color-card: #ffffff;
+  --color-about: #ecd0f6;
+  --color-about-text: #151515;
+  --color-warning-bg: #f7d63c;
+  --color-warning-text: #151515;
+}
+
+/* 다크모드: .dark 클래스가 붙으면 변수 값만 교체 */
+.dark {
+  --color-bg: #151515;
+  --color-surface: #242424;
+  --color-text: #f5f5f5;
+  --color-card: #363636;
+  --color-about: #29232f;
+  --color-about-text: #ecd0f6;
+  --color-warning-bg: #332b12;
+  --color-warning-text: #f7d63c;
+}
+
+/* ========== COMMON ========== */
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: sans-serif;
+  line-height: 1.5;
+}
+
+.inner {
+  max-width: 1100px;
+  width: 90%;
+  margin: 0 auto;
+}
