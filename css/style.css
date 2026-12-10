@@ -173,3 +173,143 @@ body {
   color: #999999;
   font-size: 14px;
 }
+
+/* ========== SECTION COMMON ========== */
+/* 섹션 큰 제목 (Weekly Drop·Signature·Warning·About 공통) */
+.section-title {
+  font-size: 56px;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+/* ========== HERO ========== */
+/* 라임 배경은 다크모드에서도 유지, 글자도 항상 검정 */
+.hero {
+  background: var(--color-primary);
+  color: var(--color-black);
+}
+
+.hero .inner {
+  height: 600px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.hero-text {
+  width: 50%;
+}
+
+.hero-title {
+  font-size: 96px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.hero-sub {
+  margin-top: 16px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.hero-desc {
+  margin: 24px 0 32px;
+}
+
+/* 컵 4개를 오른쪽 영역에 겹쳐서 배치 (예전 visual 섹션의 cup1·cup2 배치 방식) */
+.hero-cups {
+  width: 520px;
+  height: 100%;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+}
+
+.hero-cups img {
+  position: absolute;
+}
+
+/* 가운데 메인 컵: 가장 크고 맨 앞 */
+.hero-cups .cup1 {
+  height: 480px;
+  bottom: 0;
+  left: 140px;
+  z-index: 2;
+  transform: rotate(2deg);
+}
+
+/* 왼쪽 아래 */
+.hero-cups .cup2 {
+  height: 320px;
+  bottom: 0;
+  left: 0;
+  transform: rotate(-10deg);
+}
+
+/* 오른쪽 아래 */
+.hero-cups .cup3 {
+  height: 340px;
+  bottom: 0;
+  right: 0;
+  transform: rotate(9deg);
+}
+
+/* 오른쪽 위: 날아드는 느낌으로 크게 기울임 */
+.hero-cups .cup4 {
+  height: 200px;
+  top: 30px;
+  right: 40px;
+  transform: rotate(18deg);
+}
+
+/* ========== WEEKLY DROP ========== */
+.drop {
+  padding: 100px 0;
+  background: var(--color-surface);
+}
+
+.drop-sub {
+  margin-top: 12px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* 판매 기간: 살짝 기울어진 스티커 */
+.drop-date {
+  display: inline-block;
+  margin: 16px 0 40px;
+  padding: 6px 16px;
+  background: var(--color-black);
+  color: var(--color-primary);
+  font-weight: 700;
+  transform: rotate(-2deg);
+}
+
+/* 메뉴 카드: 굵은 테두리 + 그림자 */
+.drop-item {
+  padding: 16px;
+  border: 2px solid var(--color-black);
+  border-radius: 20px;
+  background: var(--color-card);
+  box-shadow: 6px 6px 0 var(--color-black);
+  transition: 0.2s;
+}
+
+.drop-item:hover {
+  transform: rotate(-2deg);
+}
+
+.drop-item img {
+  border-radius: 12px;
+}
+
+.drop-item h3 {
+  margin-top: 16px;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.drop-item p {
+  margin-top: 8px;
+  font-size: 15px;
+}
