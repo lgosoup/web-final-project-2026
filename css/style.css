@@ -313,3 +313,111 @@ body {
   margin-top: 8px;
   font-size: 15px;
 }
+
+/* ========== SIGNATURE ========== */
+/* 검정 배경 + 이미지·글 좌우 배치 (두 모드 모두 검정 유지) */
+.signature {
+  padding: 100px 0;
+  background: var(--color-black);
+  color: #f5f5f5;
+}
+
+.signature .inner {
+  display: flex;
+  align-items: center;
+}
+
+/* 라임 테두리 사진을 살짝 기울여 스티커처럼 */
+.signature-img {
+  width: 45%;
+  border: 6px solid var(--color-primary);
+  border-radius: 20px;
+  transform: rotate(-3deg);
+}
+
+.signature-text {
+  margin-left: 60px;
+}
+
+.signature-text h3 {
+  margin-top: 16px;
+  color: var(--color-primary);
+  font-size: 28px;
+  font-weight: 900;
+}
+
+.signature-text p {
+  margin-top: 16px;
+}
+
+/* ========== WARNING ========== */
+/* 경고판처럼 노랑 + 검정 (다크모드는 변수로 어두운 노랑 배경 + 노랑 글자) */
+.warning {
+  padding: 100px 0;
+  background: var(--color-warning-bg);
+  color: var(--color-warning-text);
+}
+
+.warning-icon {
+  display: inline-block;
+  transform: rotate(-8deg);
+}
+
+.warning-sub {
+  margin-top: 12px;
+  font-weight: 700;
+}
+
+/* 함량 정보 3칸 */
+.warning-list {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.warning-list li {
+  padding: 32px 24px;
+  border: 4px solid var(--color-warning-text);
+  text-align: center;
+}
+
+.warning-list h3 {
+  font-size: 20px;
+  letter-spacing: 2px;
+}
+
+/* 숫자를 가장 크게 */
+.warning-num {
+  margin: 8px 0;
+  font-size: 56px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.warning-notice {
+  margin-top: 32px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* ========== ABOUT ========== */
+/* 연보라 전체 너비 배너, 가운데 정렬 */
+.about {
+  padding: 120px 0;
+  background: var(--color-about);
+  color: var(--color-about-text);
+  text-align: center;
+}
+
+.about p {
+  margin-top: 16px;
+}
+
+.about .section-title {
+  margin-bottom: 24px;
+}
+
+.about .btn {
+  margin-top: 40px;
+}
