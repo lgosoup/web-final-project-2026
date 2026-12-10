@@ -3,7 +3,7 @@
 :root {
   --color-primary: #e8fc38;
   --color-black: #151515;
-  --color-warning: #f7d63c;
+  --color-white: #f5f5f5;
   --color-error: #d32f2f;
 
   --color-bg: #ffffff;
@@ -131,55 +131,19 @@ body {
   font-size: 28px;
 }
 
-/* ========== FOOTER ========== */
-.footer {
-  background: var(--color-black);
-  color: #f5f5f5;
-}
-
-.footer .inner {
-  padding: 40px 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.footer-logo {
-  color: var(--color-primary);
-  font-size: 28px;
-  font-weight: 900;
-}
-
-.footer-menu {
-  display: flex;
-}
-
-.footer-menu a {
-  font-weight: 700;
-}
-
-.footer-menu a:hover {
-  color: var(--color-primary);
-}
-
-/* 두 번째 메뉴부터 왼쪽에 세로 구분선 */
-.footer-menu li + li {
-  margin-left: 12px;
-  padding-left: 12px;
-  border-left: 1px solid #777777;
-}
-
-.copyright {
-  color: #999999;
-  font-size: 14px;
-}
-
 /* ========== SECTION COMMON ========== */
 /* 섹션 큰 제목 (Weekly Drop·Signature·Warning·About 공통) */
 .section-title {
   font-size: 56px;
   font-weight: 900;
   line-height: 1.1;
+}
+
+/* 섹션 위아래 여백 (About은 배너라 따로 120px) */
+.drop,
+.signature,
+.warning {
+  padding: 100px 0;
 }
 
 /* ========== HERO ========== */
@@ -216,7 +180,7 @@ body {
   margin: 24px 0 32px;
 }
 
-/* 컵 4개를 오른쪽 영역에 겹쳐서 배치 (예전 visual 섹션의 cup1·cup2 배치 방식) */
+/* 컵 4개를 오른쪽 영역에 absolute로 겹쳐서 배치 */
 .hero-cups {
   width: 520px;
   height: 100%;
@@ -264,7 +228,6 @@ body {
 
 /* ========== WEEKLY DROP ========== */
 .drop {
-  padding: 100px 0;
   background: var(--color-surface);
 }
 
@@ -317,9 +280,8 @@ body {
 /* ========== SIGNATURE ========== */
 /* 검정 배경 + 이미지·글 좌우 배치 (두 모드 모두 검정 유지) */
 .signature {
-  padding: 100px 0;
   background: var(--color-black);
-  color: #f5f5f5;
+  color: var(--color-white);
 }
 
 .signature .inner {
@@ -353,7 +315,6 @@ body {
 /* ========== WARNING ========== */
 /* 경고판처럼 노랑 + 검정 (다크모드는 변수로 어두운 노랑 배경 + 노랑 글자) */
 .warning {
-  padding: 100px 0;
   background: var(--color-warning-bg);
   color: var(--color-warning-text);
 }
@@ -414,10 +375,54 @@ body {
   margin-top: 16px;
 }
 
-.about .section-title {
-  margin-bottom: 24px;
+/* 제목 바로 다음 문단만 조금 더 띄우기 */
+.about .section-title + p {
+  margin-top: 24px;
 }
 
 .about .btn {
   margin-top: 40px;
+}
+
+/* ========== FOOTER ========== */
+.footer {
+  background: var(--color-black);
+  color: var(--color-white);
+}
+
+.footer .inner {
+  padding: 40px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-logo {
+  color: var(--color-primary);
+  font-size: 28px;
+  font-weight: 900;
+}
+
+.footer-menu {
+  display: flex;
+}
+
+.footer-menu a {
+  font-weight: 700;
+}
+
+.footer-menu a:hover {
+  color: var(--color-primary);
+}
+
+/* 두 번째 메뉴부터 왼쪽에 세로 구분선 */
+.footer-menu li + li {
+  margin-left: 12px;
+  padding-left: 12px;
+  border-left: 1px solid #777777;
+}
+
+.copyright {
+  color: #999999;
+  font-size: 14px;
 }
