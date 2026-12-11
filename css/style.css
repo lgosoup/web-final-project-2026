@@ -26,6 +26,7 @@
   --color-about-text: #ecd0f6;
   --color-warning-bg: #332b12;
   --color-warning-text: #f7d63c;
+  --color-error: #ff6b6b;
 }
 
 /* ========== COMMON ========== */
@@ -142,7 +143,8 @@ body {
 /* 섹션 위아래 여백 (About은 배너라 따로 120px) */
 .drop,
 .signature,
-.warning {
+.warning,
+.contact {
   padding: 100px 0;
 }
 
@@ -231,7 +233,8 @@ body {
   background: var(--color-surface);
 }
 
-.drop-sub {
+.drop-sub,
+.contact-sub {
   margin-top: 12px;
   font-size: 20px;
   font-weight: 700;
@@ -382,6 +385,136 @@ body {
 
 .about .btn {
   margin-top: 40px;
+}
+
+/* ========== CONTACT ========== */
+/* 크림 배경 + 가운데 폼 (Weekly Drop과 같은 배경 변수) */
+.contact {
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.contact-form {
+  max-width: 600px;
+  margin: 48px auto 0;
+  text-align: left;
+}
+
+/* 두 번째 항목부터 위 간격 */
+.field + .field {
+  margin-top: 24px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* 입력 칸 공통: 굵은 테두리, 기본 outline 대신 focus 때 그림자 */
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid var(--color-text);
+  border-radius: 12px;
+  background: var(--color-card);
+  outline: none;
+  transition: 0.2s;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  box-shadow: 4px 4px 0 var(--color-text);
+}
+
+/* 에러 메시지는 기본 숨김, .error가 붙으면 빨간 테두리 + 메시지 표시 (JS 단계에서 클래스 추가) */
+.msg {
+  display: none;
+  margin-top: 6px;
+  color: var(--color-error);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.error input,
+.error select,
+.error textarea {
+  border-color: var(--color-error);
+}
+
+.error .msg {
+  display: block;
+}
+
+.submit-btn {
+  display: block;
+  width: 100%;
+  margin-top: 40px;
+}
+
+/* ========== MODAL ========== */
+/* 어두운 배경으로 화면 전체를 덮고, 가운데 라임 상자 (.open이 붙으면 보임) */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.modal.open {
+  display: flex;
+}
+
+.modal-box {
+  position: relative;
+  width: 90%;
+  max-width: 480px;
+  padding: 48px 32px;
+  border: 3px solid var(--color-black);
+  border-radius: 20px;
+  background: var(--color-primary);
+  color: var(--color-black);
+  box-shadow: 8px 8px 0 var(--color-black);
+  text-align: center;
+}
+
+.close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  font-size: 28px;
+}
+
+/* 체크 아이콘: 검정 원 */
+.modal-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: var(--color-black);
+  color: var(--color-primary);
+  font-size: 32px;
+  line-height: 64px;
+}
+
+.modal-box h2 {
+  font-size: 40px;
+  font-weight: 900;
+}
+
+.modal-box h2 + p {
+  margin-top: 8px;
+}
+
+.close-btn {
+  margin-top: 32px;
 }
 
 /* ========== FOOTER ========== */
