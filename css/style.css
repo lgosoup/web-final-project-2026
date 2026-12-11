@@ -184,7 +184,7 @@ body {
 
 /* 컵 4개를 오른쪽 영역에 absolute로 겹쳐서 배치 */
 .hero-cups {
-  width: 520px;
+  width: 440px;
   height: 100%;
   position: absolute;
   right: 0;
@@ -197,16 +197,16 @@ body {
 
 /* 가운데 메인 컵: 가장 크고 맨 앞 */
 .hero-cups .cup1 {
-  height: 480px;
+  height: 410px;
   bottom: 0;
-  left: 140px;
+  left: 120px;
   z-index: 2;
   transform: rotate(2deg);
 }
 
 /* 왼쪽 아래 */
 .hero-cups .cup2 {
-  height: 320px;
+  height: 270px;
   bottom: 0;
   left: 0;
   transform: rotate(-10deg);
@@ -214,7 +214,7 @@ body {
 
 /* 오른쪽 아래 */
 .hero-cups .cup3 {
-  height: 340px;
+  height: 290px;
   bottom: 0;
   right: 0;
   transform: rotate(9deg);
@@ -222,9 +222,9 @@ body {
 
 /* 오른쪽 위: 날아드는 느낌으로 크게 기울임 */
 .hero-cups .cup4 {
-  height: 200px;
+  height: 170px;
   top: 30px;
-  right: 40px;
+  right: 35px;
   transform: rotate(18deg);
 }
 
@@ -558,4 +558,191 @@ body {
 .copyright {
   color: #999999;
   font-size: 14px;
+}
+
+/* ========== RESPONSIVE: 태블릿 (1023px 이하) ========== */
+/* 미디어쿼리 안에는 바뀌는 속성만 작성 */
+@media (max-width: 1023px) {
+  .menu li {
+    margin-left: 20px;
+  }
+
+  .section-title {
+    font-size: 44px;
+  }
+
+  .hero .inner {
+    height: 520px;
+  }
+
+  .hero-text {
+    width: 40%;
+  }
+
+  .hero-title {
+    font-size: 72px;
+  }
+
+  /* 컵 영역과 컵 크기를 줄여 글과 겹치지 않게 */
+  .hero-cups {
+    width: 380px;
+  }
+
+  .hero-cups .cup1 {
+    height: 340px;
+    left: 100px;
+  }
+
+  .hero-cups .cup2 {
+    height: 230px;
+  }
+
+  .hero-cups .cup3 {
+    height: 240px;
+  }
+
+  .hero-cups .cup4 {
+    height: 140px;
+    right: 30px;
+  }
+
+  .signature-text {
+    margin-left: 40px;
+  }
+
+  .warning-num {
+    font-size: 40px;
+  }
+}
+
+/* ========== RESPONSIVE: 모바일 (767px 이하) ========== */
+@media (max-width: 767px) {
+  /* 메뉴는 숨기고 햄버거 버튼 표시, .open이 붙으면 헤더 아래로 세로 메뉴 (JS 단계에서 클래스 추가) */
+  .menu {
+    display: none;
+    position: absolute;
+    top: 80px;
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    background: var(--color-bg);
+  }
+
+  .menu.open {
+    display: flex;
+  }
+
+  .menu li {
+    margin-left: 0;
+  }
+
+  .menu a {
+    padding: 16px;
+    text-align: center;
+  }
+
+  .theme-btn {
+    margin-left: 0;
+  }
+
+  .hamburger {
+    display: block;
+    margin-left: 16px;
+  }
+
+  .section-title {
+    font-size: 36px;
+  }
+
+  .drop,
+  .signature,
+  .warning,
+  .contact {
+    padding: 60px 0;
+  }
+
+  /* Hero: 글 위, 컵 아래로 세로 배치 */
+  .hero .inner {
+    height: auto;
+    padding-top: 60px;
+    flex-direction: column;
+  }
+
+  .hero-text {
+    width: 100%;
+  }
+
+  .hero-title {
+    font-size: 64px;
+  }
+
+  .hero-sub {
+    font-size: 16px;
+  }
+
+  .hero-cups {
+    width: 280px;
+    height: 320px;
+    margin-top: 40px;
+    position: relative;
+  }
+
+  .hero-cups .cup1 {
+    height: 270px;
+    left: 55px;
+  }
+
+  .hero-cups .cup2 {
+    height: 180px;
+  }
+
+  .hero-cups .cup3 {
+    height: 190px;
+    right: 8px;
+  }
+
+  .hero-cups .cup4 {
+    height: 110px;
+    top: 0;
+    right: 10px;
+  }
+
+  /* Signature: 사진 위, 글 아래 */
+  .signature .inner {
+    flex-direction: column;
+  }
+
+  .signature-img {
+    width: 100%;
+  }
+
+  .signature-text {
+    margin: 40px 0 0;
+  }
+
+  /* Warning: 3칸 → 1칸 */
+  .warning-list {
+    grid-template-columns: 1fr;
+  }
+
+  .about {
+    padding: 80px 0;
+  }
+
+  /* Footer: 가로 → 세로 가운데 */
+  .footer .inner {
+    flex-direction: column;
+  }
+
+  .footer-menu {
+    margin: 16px 0;
+  }
+
+  .modal-box {
+    padding: 40px 24px;
+  }
+
+  .modal-box h2 {
+    font-size: 32px;
+  }
 }
