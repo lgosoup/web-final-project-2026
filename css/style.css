@@ -280,6 +280,21 @@ body {
   font-size: 15px;
 }
 
+/* 슬라이더: 카드 그림자·기울임이 잘리지 않게 안쪽 여백, 아래는 페이지 점 자리 */
+.drop-swiper {
+  padding: 10px 10px 56px;
+}
+
+/* Swiper 화살표·페이지 점 색을 글자색 변수로 (다크모드에서도 보이게) */
+.drop-swiper .swiper-button-prev,
+.drop-swiper .swiper-button-next {
+  color: var(--color-text);
+}
+
+.drop-swiper .swiper-pagination-bullet {
+  background: var(--color-text);
+}
+
 /* ========== SIGNATURE ========== */
 /* 검정 배경 + 이미지·글 좌우 배치 (두 모드 모두 검정 유지) */
 .signature {
