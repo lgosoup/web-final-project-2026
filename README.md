@@ -516,3 +516,140 @@ ScrollTrigger는 GSAP의 플러그인이다. 과제의 라이브러리 조건은
 - [Crumbl 공식 홈페이지](https://crumblcookies.com/) — 주간 메뉴 운영 및 제품 중심 홈페이지 레퍼런스
 - 「디자인 템플릿·폰트부터 피그마 시안 구현까지」 교안 — 디자인 규칙 및 반응형 구현 참고
 - Swiper, GSAP, ScrollTrigger 공식 문서 — 라이브러리 실제 구현 시 참고
+
+## 16. 코드 설명
+
+### 16.1 문항 1 — 다크모드 토글 흐름 (JS)
+
+관련 파일: `index.html`·`contact.html`(버튼), `js/main.js`(토글), `css/style.css`(색상 변수)
+
+**흐름: 클릭 이벤트 → 함수 실행 → `body`의 클래스 변화 → CSS 변수 값 교체**
+
+1. **이벤트**: 헤더의 `<button type="button" class="theme-btn">☾</button>`을 클릭하면 `click` 이벤트가 발생한다.
+2. **함수**: `addEventListener`에 넘긴 이름 없는 함수(익명 함수)가 실행된다.
+3. **클래스 변화**: 함수 안에서 `body.classList.toggle('dark')`가 `body`에 `dark` 클래스가 없으면 붙이고, 있으면 뗀다.
+4. **화면 변화**: CSS에서 `.dark` 선택자가 `body`에 적용되면 색상 변수 값이 다크모드 값으로 바뀐다. 각 요소는 `var(--color-bg)`처럼 변수를 쓰고 있어서 페이지 전체 색이 한 번에 바뀐다. 다시 클릭하면 클래스가 빠지고 `:root`의 라이트모드 값으로 돌아간다.
+
+`js/main.js` (28~40행)
+
+```js
+const body = document.querySelector('body');
+const themeBtn = document.querySelector('.theme-btn');
+
+themeBtn.addEventListener('click', function () {
+  body.classList.toggle('dark');
+
+  if (body.classList.contains('dark')) {
+    themeBtn.textContent = '☀';
+  } else {
+    themeBtn.textContent = '☾';
+  }
+});
+```
+
+| 줄 | 역할 |
+|---|---|
+| `const body = document.querySelector('body');` | 클래스를 붙일 `body` 요소를 찾아 변수 `body`에 저장한다. |
+| `const themeBtn = document.querySelector('.theme-btn');` | 헤더의 다크모드 버튼(`.theme-btn`)을 찾아 변수 `themeBtn`에 저장한다. |
+| `themeBtn.addEventListener('click', function () {` | 버튼을 클릭할 때마다 중괄호 안의 코드를 실행하도록 이벤트를 등록한다. |
+| `body.classList.toggle('dark');` | `body`에 `dark` 클래스가 없으면 추가하고, 있으면 제거한다. 실제 색 전환은 이 한 줄로 일어난다. |
+| `if (body.classList.contains('dark')) {` | 토글한 뒤 `body`에 `dark`가 있는지(다크모드인지) 확인한다. |
+| `themeBtn.textContent = '☀';` | 다크모드가 되었으면 버튼 글자를 해 모양으로 바꿔 "누르면 밝아진다"는 것을 보여 준다. |
+| `themeBtn.textContent = '☾';` | 라이트모드로 돌아왔으면 버튼 글자를 다시 달 모양으로 바꾼다. |
+
+`css/style.css` (3~38행 중 일부)
+
+```css
+:root {
+  --color-bg: #ffffff;
+  --color-text: #151515;
+  --color-surface: #f4e8dc;
+}
+
+.dark {
+  --color-bg: #151515;
+  --color-text: #f5f5f5;
+  --color-surface: #242424;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+```
+
+- `:root`에는 라이트모드 색을 변수로 정해 둔다.
+- `.dark`에는 같은 이름의 변수에 다크모드 색만 다시 넣는다. `body`에 `.dark`가 붙으면 이 값이 `:root`의 값보다 우선해서 적용된다.
+- `body`, 카드(`--color-card`), Weekly Drop 배경(`--color-surface`), Warning(`--color-warning-bg`), About(`--color-about`) 등이 모두 변수로 색을 받기 때문에, JS는 클래스 하나만 바꾸고 색은 CSS가 바꾼다.
+- 저장 기능은 쓰지 않아서 새로고침하면 클래스가 없는 라이트모드로 돌아간다.
+
+### 16.2 문항 2 — 반응형 영역: Warning 함량 정보 (HTML + CSS)
+
+**HTML 구조** (`index.html`)
+
+```html
+<section class="warning" id="warning">
+  <div class="inner">
+    <h2 class="section-title"><span class="warning-icon">⚠</span> KNOW YOUR DOSE.</h2>
+    <p class="warning-sub">CAFF'D. 메뉴 한 잔(LARGE)에 들어 있는 최대 함량입니다.</p>
+    <ul class="warning-list">
+      <li>
+        <h3>CAFFEINE</h3>
+        <p class="warning-num">300mg</p>
+        <p>성인 하루 권고량 400mg의 약 75%</p>
+      </li>
+      <li> ... SUGAR ... </li>
+      <li> ... CALORIES ... </li>
+    </ul>
+    <p class="warning-notice">...</p>
+  </div>
+</section>
+```
+
+- `section.warning` 안의 `div.inner`가 내용 폭을 잡고, 함량 정보 3개는 `ul.warning-list` 안의 `li` 3개로 되어 있다.
+- 각 `li`는 항목 이름(`h3`), 큰 숫자(`p.warning-num`), 설명(`p`)으로 구성된다.
+
+**기본(PC) CSS** — `css/style.css`
+
+```css
+.warning-list {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.warning-num {
+  margin: 8px 0;
+  font-size: 56px;
+  font-weight: 900;
+  line-height: 1;
+}
+```
+
+- `display: grid`와 `grid-template-columns: repeat(3, 1fr)`로 `li` 3개를 같은 너비의 3칸으로 가로로 나란히 놓는다. 칸 사이는 `gap: 24px`.
+- 숫자(`.warning-num`)는 `font-size: 56px`로 가장 크게 보여 준다.
+
+**미디어쿼리** — 데스크톱 퍼스트(`max-width`) 방식
+
+```css
+@media (max-width: 1023px) {
+  .warning-num {
+    font-size: 40px;
+  }
+}
+
+@media (max-width: 767px) {
+  .warning-list {
+    grid-template-columns: 1fr;
+  }
+}
+```
+
+| 화면 폭 | 조건 | 바뀌는 속성 | 화면 변화 |
+|---|---|---|---|
+| 1024px 이상 (PC) | 기본 CSS | `grid-template-columns: repeat(3, 1fr)`, `font-size: 56px` | 카페인·당류·칼로리 카드 3개가 한 줄에 가로로 놓인다. |
+| 768~1023px (태블릿) | `@media (max-width: 1023px)` | `.warning-num`의 `font-size` 56px → 40px | 3칸 배치는 유지하고, 칸이 좁아진 만큼 큰 숫자 크기를 줄여 `780kcal` 같은 숫자가 칸 밖으로 넘치지 않게 한다. |
+| 767px 이하 (모바일) | `@media (max-width: 767px)` | `.warning-list`의 `grid-template-columns` `repeat(3, 1fr)` → `1fr` | 한 칸짜리 그리드가 되어 카드 3개가 위에서 아래로 세로로 쌓인다. 각 카드가 화면 폭을 다 써서 숫자와 설명을 읽기 쉬워진다. 숫자 크기 40px는 위 태블릿 조건(1023px 이하)이 모바일에도 그대로 적용된 값이다. |
+
+미디어쿼리 안에는 바뀌는 속성만 적고, 나머지(`display: grid`, `gap: 24px`, 테두리 등)는 기본 CSS 값을 그대로 쓴다.
