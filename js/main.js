@@ -24,11 +24,12 @@ menuLinks.forEach(function (link) {
 });
 
 /* ========== DARK MODE ========== */
-// 버튼 클릭 → body에 .dark 토글
+// 버튼 클릭 → toggleDarkMode 실행
 const body = document.querySelector('body');
 const themeBtn = document.querySelector('.theme-btn');
 
-themeBtn.addEventListener('click', function () {
+// body에 .dark 토글
+function toggleDarkMode() {
   body.classList.toggle('dark');
 
   // 다크: ☀ / 라이트: ☾
@@ -37,4 +38,8 @@ themeBtn.addEventListener('click', function () {
   } else {
     themeBtn.textContent = '☾';
   }
+}
+
+themeBtn.addEventListener('click', function () {
+  toggleDarkMode();
 });
