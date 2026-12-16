@@ -8,15 +8,17 @@ const submitBtn = document.querySelector('.submit-btn');
 const modal = document.querySelector('.modal');
 const closeBtns = document.querySelectorAll('.close, .close-btn');
 
-// 이메일 형식: 글자@글자.글자
-const emailRule = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// 이메일 형식: 글자@글자.글자 (점 연속 불가)
+const emailRule = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
+// 빈 값이거나 공백만 있는 경우
+const blankRule = /^\s*$/;
 
 submitBtn.addEventListener('click', function () {
   // 하나라도 틀리면 false
   let isValid = true;
 
-  // 이름: 빈 값이면 에러
-  if (nameInput.value === '') {
+  // 이름: 빈 값·공백뿐이면 에러
+  if (blankRule.test(nameInput.value)) {
     nameInput.classList.add('error');
     isValid = false;
   } else {
@@ -39,8 +41,8 @@ submitBtn.addEventListener('click', function () {
     typeSelect.classList.remove('error');
   }
 
-  // 문의 내용: 빈 값이면 에러
-  if (messageInput.value === '') {
+  // 문의 내용: 빈 값·공백뿐이면 에러
+  if (blankRule.test(messageInput.value)) {
     messageInput.classList.add('error');
     isValid = false;
   } else {
