@@ -16,7 +16,7 @@
   --color-warning-text: #151515;
 }
 
-/* 다크모드: .dark 클래스가 붙으면 변수 값만 교체 */
+/* 다크모드: .dark가 붙으면 변수 값만 교체 */
 .dark {
   --color-bg: #151515;
   --color-surface: #242424;
@@ -37,6 +37,7 @@ body {
   line-height: 1.5;
 }
 
+/* 콘텐츠 영역: 최대 1100px, 가운데 정렬 */
 .inner {
   max-width: 1100px;
   width: 90%;
@@ -44,7 +45,7 @@ body {
 }
 
 /* ========== BUTTON ========== */
-/* 공통 버튼: 검정 바탕 + 라임 글자, 마우스를 올리면 라임 바탕으로 반전 */
+/* 검정 바탕 + 라임 글자, hover 시 반전 */
 .btn {
   display: inline-block;
   padding: 14px 28px;
@@ -64,7 +65,7 @@ body {
 }
 
 /* ========== HEADER ========== */
-/* 스크롤해도 화면 위에 붙어 있는 헤더 */
+/* 스크롤해도 상단 고정 */
 .header {
   position: sticky;
   top: 0;
@@ -82,7 +83,7 @@ body {
   height: 44px;
 }
 
-/* 메뉴를 오른쪽 끝으로 밀기 */
+/* 메뉴를 오른쪽 끝으로 */
 .gnb {
   margin-left: auto;
 }
@@ -95,7 +96,7 @@ body {
   margin-left: 32px;
 }
 
-/* 메뉴에 마우스를 올리면 형광펜처럼 라임 바탕 */
+/* hover 시 라임 바탕 */
 .menu a {
   display: block;
   padding: 6px 10px;
@@ -126,21 +127,21 @@ body {
   border-color: var(--color-black);
 }
 
-/* 햄버거 버튼은 PC에서 숨기고 모바일에서만 보이게(반응형 단계에서 처리) */
+/* 햄버거 버튼: 기본 숨김 */
 .hamburger {
   display: none;
   font-size: 28px;
 }
 
 /* ========== SECTION COMMON ========== */
-/* 섹션 큰 제목 (Weekly Drop·Signature·Warning·About 공통) */
+/* 섹션 큰 제목 */
 .section-title {
   font-size: 56px;
   font-weight: 900;
   line-height: 1.1;
 }
 
-/* 섹션 위아래 여백 (About은 배너라 따로 120px) */
+/* 섹션 위아래 여백 */
 .drop,
 .signature,
 .warning,
@@ -149,7 +150,7 @@ body {
 }
 
 /* ========== HERO ========== */
-/* 라임 배경은 다크모드에서도 유지, 글자도 항상 검정 */
+/* 라임 배경 + 검정 글자 (다크모드에서도 유지) */
 .hero {
   background: var(--color-primary);
   color: var(--color-black);
@@ -182,7 +183,7 @@ body {
   margin: 24px 0 32px;
 }
 
-/* 컵 4개를 오른쪽 영역에 absolute로 겹쳐서 배치 */
+/* 컵 4개를 absolute로 겹쳐 배치 */
 .hero-cups {
   width: 440px;
   height: 100%;
@@ -220,7 +221,7 @@ body {
   transform: rotate(9deg);
 }
 
-/* 오른쪽 위: 날아드는 느낌으로 크게 기울임 */
+/* 오른쪽 위: 크게 기울임 */
 .hero-cups .cup4 {
   height: 170px;
   top: 30px;
@@ -240,7 +241,7 @@ body {
   font-weight: 700;
 }
 
-/* 판매 기간: 살짝 기울어진 스티커 */
+/* 판매 기간: 기울어진 스티커 */
 .drop-date {
   display: inline-block;
   margin: 16px 0 40px;
@@ -280,12 +281,12 @@ body {
   font-size: 15px;
 }
 
-/* 슬라이더: 카드 그림자·기울임이 잘리지 않게 안쪽 여백, 아래는 페이지 점 자리 */
+/* 카드 그림자·기울임 잘림 방지 여백, 아래는 페이지 점 자리 */
 .drop-swiper {
   padding: 10px 10px 56px;
 }
 
-/* Swiper 화살표·페이지 점 색을 글자색 변수로 (다크모드에서도 보이게) */
+/* 화살표·페이지 점: 글자색 변수 */
 .drop-swiper .swiper-button-prev,
 .drop-swiper .swiper-button-next {
   color: var(--color-text);
@@ -296,7 +297,7 @@ body {
 }
 
 /* ========== SIGNATURE ========== */
-/* 검정 배경 + 이미지·글 좌우 배치 (두 모드 모두 검정 유지) */
+/* 검정 배경 + 이미지·글 좌우 배치 */
 .signature {
   background: var(--color-black);
   color: var(--color-white);
@@ -307,7 +308,7 @@ body {
   align-items: center;
 }
 
-/* 라임 테두리 사진을 살짝 기울여 스티커처럼 */
+/* 라임 테두리 사진, 살짝 기울임 */
 .signature-img {
   width: 45%;
   border: 6px solid var(--color-primary);
@@ -331,7 +332,7 @@ body {
 }
 
 /* ========== WARNING ========== */
-/* 경고판처럼 노랑 + 검정 (다크모드는 변수로 어두운 노랑 배경 + 노랑 글자) */
+/* 경고판: 노랑 배경 + 검정 글자 */
 .warning {
   background: var(--color-warning-bg);
   color: var(--color-warning-text);
@@ -393,7 +394,7 @@ body {
   margin-top: 16px;
 }
 
-/* 제목 바로 다음 문단만 조금 더 띄우기 */
+/* 제목 바로 다음 문단만 간격 추가 */
 .about .section-title + p {
   margin-top: 24px;
 }
@@ -403,7 +404,7 @@ body {
 }
 
 /* ========== CONTACT ========== */
-/* 크림 배경 + 가운데 폼 (Weekly Drop과 같은 배경 변수) */
+/* 크림 배경 + 가운데 폼 */
 .contact {
   background: var(--color-surface);
   text-align: center;
@@ -427,7 +428,7 @@ body {
   letter-spacing: 1px;
 }
 
-/* 입력 칸 공통: 굵은 테두리, 기본 outline 대신 focus 때 그림자 */
+/* 입력 칸: 굵은 테두리, focus 시 outline 대신 그림자 */
 .field input,
 .field select,
 .field textarea {
@@ -446,7 +447,7 @@ body {
   box-shadow: 4px 4px 0 var(--color-text);
 }
 
-/* 에러 메시지는 기본 숨김, 입력 칸에 .error가 붙으면 빨간 테두리 + 바로 다음 메시지 표시 (js/contact.js) */
+/* 에러 메시지: 기본 숨김, .error 칸은 빨간 테두리 + 바로 다음 메시지 표시 */
 .msg {
   display: none;
   margin-top: 6px;
@@ -470,7 +471,7 @@ body {
 }
 
 /* ========== MODAL ========== */
-/* 어두운 배경으로 화면 전체를 덮고, 가운데 라임 상자 (.open이 붙으면 보임) */
+/* 화면 전체 어두운 배경 + 가운데 라임 상자, .open이면 표시 */
 .modal {
   position: fixed;
   inset: 0;
@@ -531,6 +532,7 @@ body {
 }
 
 /* ========== FOOTER ========== */
+/* 검정 배경 + 흰 글자 */
 .footer {
   background: var(--color-black);
   color: var(--color-white);
@@ -574,7 +576,7 @@ body {
 }
 
 /* ========== ANIMATION: Hero 첫 화면 ========== */
-/* 글은 아래에서 빠르게 올라오고, 컵 묶음은 위에서 툭 떨어져 두 번 튕긴다 */
+/* 글: 아래에서 올라옴 / 컵 묶음: 위에서 떨어져 튕김 */
 .hero-text {
   animation: 0.6s ease-out both fade-up;
 }
@@ -583,7 +585,7 @@ body {
   animation: 0.9s 0.2s both drop-bounce;
 }
 
-/* 컵은 하나씩 순서대로 나타남 (opacity만 바꿔서 컵마다 준 rotate 기울기는 그대로 유지) */
+/* 컵: 순서대로 등장 (opacity만 변경해 rotate 유지) */
 .hero-cups img {
   animation: 0.3s both pop-in;
 }
@@ -646,7 +648,6 @@ body {
 }
 
 /* ========== RESPONSIVE: 태블릿 (1023px 이하) ========== */
-/* 미디어쿼리 안에는 바뀌는 속성만 작성 */
 @media (max-width: 1023px) {
   .menu li {
     margin-left: 20px;
@@ -668,7 +669,7 @@ body {
     font-size: 72px;
   }
 
-  /* 컵 영역과 컵 크기를 줄여 글과 겹치지 않게 */
+  /* 컵 영역·크기 축소 (글과 겹침 방지) */
   .hero-cups {
     width: 380px;
   }
@@ -702,7 +703,7 @@ body {
 
 /* ========== RESPONSIVE: 모바일 (767px 이하) ========== */
 @media (max-width: 767px) {
-  /* 메뉴는 숨기고 햄버거 버튼 표시, .open이 붙으면 헤더 아래로 세로 메뉴 (JS 단계에서 클래스 추가) */
+  /* GNB 숨김 + 햄버거 표시, .open이면 헤더 아래 세로 메뉴 */
   .menu {
     display: none;
     position: absolute;
