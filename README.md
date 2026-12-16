@@ -55,7 +55,7 @@ Hero 첫 화면 등장은 라이브러리 없이 CSS `@keyframes`로 구현한�
 | 필수 요건 | 배치 위치 | 구현 방식 |
 |---|---|---|
 | 1. 반응형 | 두 페이지 전체 | Desktop First. `max-width: 1023px`(태블릿), `max-width: 767px`(모바일) 미디어쿼리. 모바일에서 GNB를 숨기고 햄버거 버튼으로 메뉴를 열고 닫음(`.menu`에 `.open` 클래스) |
-| 2. 다크모드 | 두 페이지 헤더의 토글 버튼 `.theme-btn` | 클릭하면 `body`에 `.dark` 클래스를 붙였다 뗌. 색상은 CSS 변수로 관리하고 `.dark`에서 변수 값만 바꿈. 새로고침하면 라이트모드 |
+| 2. 다크모드 | 두 페이지 헤더의 토글 버튼 `.theme-btn` | 클릭하면 `toggleDarkMode` 함수가 `body`에 `.dark` 클래스를 붙였다 뗌. 색상은 CSS 변수로 관리하고 `.dark`에서 변수 값만 바꿈. 새로고침하면 라이트모드 |
 | 3. 모달 | 문의 페이지 성공 모달 `.modal` | 검증을 통과하면 `.open`을 붙여 열고, × 버튼과 CLOSE 버튼으로 닫음 |
 | 4. 폼 에러 확인 | 문의 페이지 입력 4개 | 이름·이메일·문의 유형·문의 내용 필수. 이메일은 정규식으로 형식 검사. 틀린 칸에 `.error`를 붙여 빨간 테두리와 에러 메시지 표시 |
 | 5. 라이브러리 | 메인 페이지 | Swiper 슬라이더(Weekly Drop), GSAP·ScrollTrigger 스크롤 등장 효과 |
@@ -582,22 +582,22 @@ ScrollTrigger는 GSAP의 플러그인이다. 과제의 라이브러리 조건은
 
 ### 16.1 문항 1 — 다크모드 토글 흐름 (JS)
 
-관련 파일: `index.html`·`contact.html`(버튼), `js/main.js`(토글), `css/style.css`(색상 변수)
+관련 파일: `index.html`·`contact.html`(버튼), `js/main.js`(`toggleDarkMode` 함수), `css/style.css`(색상 변수)
 
 **흐름: 클릭 이벤트 → 함수 실행 → `body`의 클래스 변화 → CSS 변수 값 교체**
 
 1. **이벤트**: 헤더의 `<button type="button" class="theme-btn">☾</button>`을 클릭하면 `click` 이벤트가 발생한다.
-2. **함수**: `addEventListener`에 넘긴 이름 없는 함수(익명 함수)가 실행된다.
+2. **함수**: 클릭 이벤트가 `toggleDarkMode()` 함수를 호출한다.
 3. **클래스 변화**: 함수 안에서 `body.classList.toggle('dark')`가 `body`에 `dark` 클래스가 없으면 붙이고, 있으면 뗀다.
 4. **화면 변화**: CSS에서 `.dark` 선택자가 `body`에 적용되면 색상 변수 값이 다크모드 값으로 바뀐다. 각 요소는 `var(--color-bg)`처럼 변수를 쓰고 있어서 페이지 전체 색이 한 번에 바뀐다. 다시 클릭하면 클래스가 빠지고 `:root`의 라이트모드 값으로 돌아간다.
 
-`js/main.js` (28~40행)
+`js/main.js` (28~45행)
 
 ```js
 const body = document.querySelector('body');
 const themeBtn = document.querySelector('.theme-btn');
 
-themeBtn.addEventListener('click', function () {
+function toggleDarkMode() {
   body.classList.toggle('dark');
 
   if (body.classList.contains('dark')) {
@@ -605,6 +605,10 @@ themeBtn.addEventListener('click', function () {
   } else {
     themeBtn.textContent = '☾';
   }
+}
+
+themeBtn.addEventListener('click', function () {
+  toggleDarkMode();
 });
 ```
 
@@ -612,11 +616,13 @@ themeBtn.addEventListener('click', function () {
 |---|---|
 | `const body = document.querySelector('body');` | 클래스를 붙일 `body` 요소를 찾아 변수 `body`에 저장한다. |
 | `const themeBtn = document.querySelector('.theme-btn');` | 헤더의 다크모드 버튼(`.theme-btn`)을 찾아 변수 `themeBtn`에 저장한다. |
-| `themeBtn.addEventListener('click', function () {` | 버튼을 클릭할 때마다 중괄호 안의 코드를 실행하도록 이벤트를 등록한다. |
+| `function toggleDarkMode() {` | 다크모드를 켜고 끄는 함수 `toggleDarkMode`를 만든다. 아래 줄들이 이 함수 안의 코드다. |
 | `body.classList.toggle('dark');` | `body`에 `dark` 클래스가 없으면 추가하고, 있으면 제거한다. 실제 색 전환은 이 한 줄로 일어난다. |
 | `if (body.classList.contains('dark')) {` | 토글한 뒤 `body`에 `dark`가 있는지(다크모드인지) 확인한다. |
 | `themeBtn.textContent = '☀';` | 다크모드가 되었으면 버튼 글자를 해 모양으로 바꿔 "누르면 밝아진다"는 것을 보여 준다. |
 | `themeBtn.textContent = '☾';` | 라이트모드로 돌아왔으면 버튼 글자를 다시 달 모양으로 바꾼다. |
+| `themeBtn.addEventListener('click', function () {` | 버튼(`themeBtn`)에 `click` 이벤트를 등록한다. 클릭할 때마다 중괄호 안의 코드가 실행된다. |
+| `toggleDarkMode();` | 클릭하면 위에서 만든 `toggleDarkMode` 함수를 호출한다. |
 
 `css/style.css` (3~38행 중 일부)
 
