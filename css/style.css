@@ -1,0 +1,834 @@
+/* ========== COLOR (CSS 변수) ========== */
+/* 라이트모드 기본 색상 */
+:root {
+  --color-primary: #e8fc38;
+  --color-black: #151515;
+  --color-white: #f5f5f5;
+  --color-error: #d32f2f;
+
+  --color-bg: #ffffff;
+  --color-surface: #f4e8dc;
+  --color-text: #151515;
+  --color-card: #ffffff;
+  --color-about: #ecd0f6;
+  --color-about-text: #151515;
+  --color-warning-bg: #f7d63c;
+  --color-warning-text: #151515;
+}
+
+/* 다크모드: .dark가 붙으면 변수 값만 교체 */
+.dark {
+  --color-bg: #151515;
+  --color-surface: #242424;
+  --color-text: #f5f5f5;
+  --color-card: #363636;
+  --color-about: #29232f;
+  --color-about-text: #ecd0f6;
+  --color-warning-bg: #332b12;
+  --color-warning-text: #f7d63c;
+  --color-error: #ff6b6b;
+}
+
+/* ========== COMMON ========== */
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: sans-serif;
+  line-height: 1.5;
+}
+
+/* 콘텐츠 영역: 최대 1100px, 가운데 정렬 */
+.inner {
+  max-width: 1100px;
+  width: 90%;
+  margin: 0 auto;
+}
+
+/* ========== BUTTON ========== */
+/* 검정 바탕 + 라임 글자, hover 시 반전 */
+.btn {
+  display: inline-block;
+  padding: 14px 28px;
+  border: 2px solid var(--color-black);
+  border-radius: 50px;
+  background: var(--color-black);
+  color: var(--color-primary);
+  font-weight: 700;
+  letter-spacing: 1px;
+  transition: 0.2s;
+}
+
+.btn:hover {
+  background: var(--color-primary);
+  color: var(--color-black);
+  transform: translateY(-3px);
+}
+
+/* ========== HEADER ========== */
+/* 스크롤해도 상단 고정 */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--color-bg);
+}
+
+.header .inner {
+  height: 80px;
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  height: 44px;
+}
+
+/* 메뉴를 오른쪽 끝으로 */
+.gnb {
+  margin-left: auto;
+}
+
+.menu {
+  display: flex;
+}
+
+.menu li {
+  margin-left: 32px;
+}
+
+/* hover 시 라임 바탕 */
+.menu a {
+  display: block;
+  padding: 6px 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  transition: 0.2s;
+}
+
+.menu a:hover {
+  background: var(--color-primary);
+  color: var(--color-black);
+}
+
+/* 다크모드 토글 버튼 */
+.theme-btn {
+  width: 40px;
+  height: 40px;
+  margin-left: 24px;
+  border: 2px solid var(--color-text);
+  border-radius: 50%;
+  font-size: 20px;
+  transition: 0.2s;
+}
+
+.theme-btn:hover {
+  background: var(--color-primary);
+  color: var(--color-black);
+  border-color: var(--color-black);
+}
+
+/* 햄버거 버튼: 기본 숨김 */
+.hamburger {
+  display: none;
+  font-size: 28px;
+}
+
+/* ========== SECTION COMMON ========== */
+/* 섹션 큰 제목 */
+.section-title {
+  font-size: 56px;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+/* 섹션 위아래 여백 */
+.drop,
+.signature,
+.warning,
+.contact {
+  padding: 100px 0;
+}
+
+/* ========== HERO ========== */
+/* 라임 배경 + 검정 글자 (다크모드에서도 유지) */
+.hero {
+  background: var(--color-primary);
+  color: var(--color-black);
+}
+
+.hero .inner {
+  height: 600px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.hero-text {
+  width: 50%;
+}
+
+.hero-title {
+  font-size: 96px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.hero-sub {
+  margin-top: 16px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.hero-desc {
+  margin: 24px 0 32px;
+}
+
+/* 컵 4개를 absolute로 겹쳐 배치 */
+.hero-cups {
+  width: 440px;
+  height: 100%;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+}
+
+.hero-cups img {
+  position: absolute;
+}
+
+/* 가운데 메인 컵: 가장 크고 맨 앞 */
+.hero-cups .cup1 {
+  height: 410px;
+  bottom: 0;
+  left: 120px;
+  z-index: 2;
+  transform: rotate(2deg);
+}
+
+/* 왼쪽 아래 */
+.hero-cups .cup2 {
+  height: 270px;
+  bottom: 0;
+  left: 0;
+  transform: rotate(-10deg);
+}
+
+/* 오른쪽 아래 */
+.hero-cups .cup3 {
+  height: 290px;
+  bottom: 0;
+  right: 0;
+  transform: rotate(9deg);
+}
+
+/* 오른쪽 위: 크게 기울임 */
+.hero-cups .cup4 {
+  height: 170px;
+  top: 30px;
+  right: 35px;
+  transform: rotate(18deg);
+}
+
+/* ========== WEEKLY DROP ========== */
+.drop {
+  background: var(--color-surface);
+}
+
+.drop-sub,
+.contact-sub {
+  margin-top: 12px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* 판매 기간: 기울어진 스티커 */
+.drop-date {
+  display: inline-block;
+  margin: 16px 0 40px;
+  padding: 6px 16px;
+  background: var(--color-black);
+  color: var(--color-primary);
+  font-weight: 700;
+  transform: rotate(-2deg);
+}
+
+/* 메뉴 카드: 굵은 테두리 + 그림자 */
+.drop-item {
+  padding: 16px;
+  border: 2px solid var(--color-text);
+  border-radius: 20px;
+  background: var(--color-card);
+  box-shadow: 6px 6px 0 var(--color-text);
+  transition: transform 0.2s;
+}
+
+.drop-item:hover {
+  transform: rotate(-2deg);
+}
+
+.drop-item img {
+  border-radius: 12px;
+}
+
+.drop-item h3 {
+  margin-top: 16px;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.drop-item p {
+  margin-top: 8px;
+  font-size: 15px;
+}
+
+/* 카드 그림자·기울임 잘림 방지 여백, 아래는 페이지 점 자리 */
+.drop-swiper {
+  padding: 10px 10px 56px;
+}
+
+/* 화살표·페이지 점: 글자색 변수 */
+.drop-swiper .swiper-button-prev,
+.drop-swiper .swiper-button-next {
+  color: var(--color-text);
+}
+
+.drop-swiper .swiper-pagination-bullet {
+  background: var(--color-text);
+}
+
+/* ========== SIGNATURE ========== */
+/* 검정 배경 + 이미지·글 좌우 배치 */
+.signature {
+  background: var(--color-black);
+  color: var(--color-white);
+}
+
+.signature .inner {
+  display: flex;
+  align-items: center;
+}
+
+/* 라임 테두리 사진, 살짝 기울임 */
+.signature-img {
+  width: 45%;
+  border: 6px solid var(--color-primary);
+  border-radius: 20px;
+  transform: rotate(-3deg);
+}
+
+.signature-text {
+  margin-left: 60px;
+}
+
+.signature-text h3 {
+  margin-top: 16px;
+  color: var(--color-primary);
+  font-size: 28px;
+  font-weight: 900;
+}
+
+.signature-text p {
+  margin-top: 16px;
+}
+
+/* ========== WARNING ========== */
+/* 경고판: 노랑 배경 + 검정 글자 */
+.warning {
+  background: var(--color-warning-bg);
+  color: var(--color-warning-text);
+}
+
+.warning-icon {
+  display: inline-block;
+  transform: rotate(-8deg);
+}
+
+.warning-sub {
+  margin-top: 12px;
+  font-weight: 700;
+}
+
+/* 함량 정보 3칸 */
+.warning-list {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.warning-list li {
+  padding: 32px 24px;
+  border: 4px solid var(--color-warning-text);
+  text-align: center;
+}
+
+.warning-list h3 {
+  font-size: 20px;
+  letter-spacing: 2px;
+}
+
+/* 숫자를 가장 크게 */
+.warning-num {
+  margin: 8px 0;
+  font-size: 56px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.warning-notice {
+  margin-top: 32px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* ========== ABOUT ========== */
+/* 연보라 전체 너비 배너, 가운데 정렬 */
+.about {
+  padding: 120px 0;
+  background: var(--color-about);
+  color: var(--color-about-text);
+  text-align: center;
+}
+
+.about p {
+  margin-top: 16px;
+}
+
+/* 제목 바로 다음 문단만 간격 추가 */
+.about .section-title + p {
+  margin-top: 24px;
+}
+
+.about .btn {
+  margin-top: 40px;
+}
+
+/* ========== CONTACT ========== */
+/* 크림 배경 + 가운데 폼 */
+.contact {
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.contact-form {
+  max-width: 600px;
+  margin: 48px auto 0;
+  text-align: left;
+}
+
+/* 두 번째 항목부터 위 간격 */
+.field + .field {
+  margin-top: 24px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* 입력 칸: 굵은 테두리, focus 시 outline 대신 그림자 */
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid var(--color-text);
+  border-radius: 12px;
+  background: var(--color-card);
+  outline: none;
+  transition: 0.2s;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  box-shadow: 4px 4px 0 var(--color-text);
+}
+
+/* 에러 메시지: 기본 숨김, .error 칸은 빨간 테두리 + 바로 다음 메시지 표시 */
+.msg {
+  display: none;
+  margin-top: 6px;
+  color: var(--color-error);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.field .error {
+  border-color: var(--color-error);
+}
+
+.error + .msg {
+  display: block;
+}
+
+.submit-btn {
+  display: block;
+  width: 100%;
+  margin-top: 40px;
+}
+
+/* ========== MODAL ========== */
+/* 화면 전체 어두운 배경 + 가운데 라임 상자, .open이면 표시 */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.modal.open {
+  display: flex;
+}
+
+.modal-box {
+  position: relative;
+  width: 90%;
+  max-width: 480px;
+  padding: 48px 32px;
+  border: 3px solid var(--color-black);
+  border-radius: 20px;
+  background: var(--color-primary);
+  color: var(--color-black);
+  box-shadow: 8px 8px 0 var(--color-black);
+  text-align: center;
+}
+
+.close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  font-size: 28px;
+}
+
+/* 체크 아이콘: 검정 원 */
+.modal-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: var(--color-black);
+  color: var(--color-primary);
+  font-size: 32px;
+  line-height: 64px;
+}
+
+.modal-box h2 {
+  font-size: 40px;
+  font-weight: 900;
+}
+
+.modal-box h2 + p {
+  margin-top: 8px;
+}
+
+.close-btn {
+  margin-top: 32px;
+}
+
+/* ========== FOOTER ========== */
+/* 검정 배경 + 흰 글자 */
+.footer {
+  background: var(--color-black);
+  color: var(--color-white);
+}
+
+.footer .inner {
+  padding: 40px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-logo {
+  color: var(--color-primary);
+  font-size: 28px;
+  font-weight: 900;
+}
+
+.footer-menu {
+  display: flex;
+}
+
+.footer-menu a {
+  font-weight: 700;
+}
+
+.footer-menu a:hover {
+  color: var(--color-primary);
+}
+
+/* 두 번째 메뉴부터 왼쪽에 세로 구분선 */
+.footer-menu li + li {
+  margin-left: 12px;
+  padding-left: 12px;
+  border-left: 1px solid #777777;
+}
+
+.copyright {
+  color: #999999;
+  font-size: 14px;
+}
+
+/* ========== ANIMATION: Hero 첫 화면 ========== */
+/* 글: 아래에서 올라옴 / 컵 묶음: 위에서 떨어져 튕김 */
+.hero-text {
+  animation: 0.6s ease-out both fade-up;
+}
+
+.hero-cups {
+  animation: 0.9s 0.2s both drop-bounce;
+}
+
+/* 컵: 순서대로 등장 (opacity만 변경해 rotate 유지) */
+.hero-cups img {
+  animation: 0.3s both pop-in;
+}
+
+.hero-cups .cup1 {
+  animation-delay: 0.2s;
+}
+
+.hero-cups .cup2 {
+  animation-delay: 0.35s;
+}
+
+.hero-cups .cup3 {
+  animation-delay: 0.5s;
+}
+
+.hero-cups .cup4 {
+  animation-delay: 0.65s;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drop-bounce {
+  0% {
+    transform: translateY(-150px);
+  }
+  55% {
+    transform: translateY(0);
+  }
+  70% {
+    transform: translateY(-30px);
+  }
+  85% {
+    transform: translateY(0);
+  }
+  93% {
+    transform: translateY(-8px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ========== RESPONSIVE: 태블릿 (1023px 이하) ========== */
+@media (max-width: 1023px) {
+  .menu li {
+    margin-left: 20px;
+  }
+
+  .section-title {
+    font-size: 44px;
+  }
+
+  .hero .inner {
+    height: 520px;
+  }
+
+  .hero-text {
+    width: 40%;
+  }
+
+  .hero-title {
+    font-size: 72px;
+  }
+
+  /* 컵 영역·크기 축소 (글과 겹침 방지) */
+  .hero-cups {
+    width: 380px;
+  }
+
+  .hero-cups .cup1 {
+    height: 340px;
+    left: 100px;
+  }
+
+  .hero-cups .cup2 {
+    height: 230px;
+  }
+
+  .hero-cups .cup3 {
+    height: 240px;
+  }
+
+  .hero-cups .cup4 {
+    height: 140px;
+    right: 30px;
+  }
+
+  .signature-text {
+    margin-left: 40px;
+  }
+
+  .warning-num {
+    font-size: 40px;
+  }
+}
+
+/* ========== RESPONSIVE: 모바일 (767px 이하) ========== */
+@media (max-width: 767px) {
+  /* GNB 숨김 + 햄버거 표시, .open이면 헤더 아래 세로 메뉴 */
+  .menu {
+    display: none;
+    position: absolute;
+    top: 80px;
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    background: var(--color-bg);
+  }
+
+  .menu.open {
+    display: flex;
+  }
+
+  .menu li {
+    margin-left: 0;
+  }
+
+  .menu a {
+    padding: 16px;
+    text-align: center;
+  }
+
+  .theme-btn {
+    margin-left: 0;
+  }
+
+  .hamburger {
+    display: block;
+    margin-left: 16px;
+  }
+
+  .section-title {
+    font-size: 36px;
+  }
+
+  .drop,
+  .signature,
+  .warning,
+  .contact {
+    padding: 100px 0 60px;
+  }
+
+  /* Hero: 글 위, 컵 아래로 세로 배치 */
+  .hero .inner {
+    height: auto;
+    padding-top: 60px;
+    flex-direction: column;
+  }
+
+  .hero-text {
+    width: 100%;
+  }
+
+  .hero-title {
+    font-size: 64px;
+  }
+
+  .hero-sub {
+    font-size: 16px;
+  }
+
+  .hero-cups {
+    width: 280px;
+    height: 320px;
+    margin-top: 40px;
+    position: relative;
+  }
+
+  .hero-cups .cup1 {
+    height: 270px;
+    left: 55px;
+  }
+
+  .hero-cups .cup2 {
+    height: 180px;
+  }
+
+  .hero-cups .cup3 {
+    height: 190px;
+    right: 8px;
+  }
+
+  .hero-cups .cup4 {
+    height: 110px;
+    top: 0;
+    right: 10px;
+  }
+
+  /* Signature: 사진 위, 글 아래 */
+  .signature .inner {
+    flex-direction: column;
+  }
+
+  .signature-img {
+    width: 100%;
+  }
+
+  .signature-text {
+    margin: 40px 0 0;
+  }
+
+  /* Warning: 3칸 → 1칸 */
+  .warning-list {
+    grid-template-columns: 1fr;
+  }
+
+  .about {
+    padding: 100px 0 80px;
+  }
+
+  /* Footer: 가로 → 세로 가운데 */
+  .footer .inner {
+    flex-direction: column;
+  }
+
+  .footer-menu {
+    margin: 16px 0;
+  }
+
+  .modal-box {
+    padding: 40px 24px;
+  }
+
+  .modal-box h2 {
+    font-size: 32px;
+  }
+}
